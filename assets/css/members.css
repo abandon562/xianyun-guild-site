@@ -1,0 +1,290 @@
+/* =========================================================
+   闲云社 · 成员档案总览（图鉴式卡片网格）
+   导航「成员档案」先到这里；点击任意成员卡片才进入详细档案。
+   ========================================================= */
+
+.roster-main {
+  position: relative;
+  z-index: 4;
+  padding-top: clamp(6px, 1.1vh, 14px);
+  padding-bottom: clamp(26px, 2.8vw, 48px);
+}
+.roster-shell { position: relative; }
+
+.roster-panel {
+  padding: clamp(20px, 1.36vw, 26px) clamp(18px, 1.45vw, 28px) clamp(20px, 1.36vw, 26px);
+  animation-delay: .18s;
+}
+.roster-head {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: clamp(12px, .9vw, 16px);
+  padding-bottom: clamp(10px, .85vw, 14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.roster-head .title-icon { width: clamp(33px, 2.1vw, 41px); height: clamp(33px, 2.1vw, 41px); }
+.roster-head .panel-title { font-size: clamp(25px, 1.75vw, 34px); }
+.roster-head .panel-kicker { margin-bottom: clamp(4px, .35vw, 6px); }
+
+.roster-summary {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 11px;
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: clamp(11px, .72vw, 13px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .09em;
+  text-shadow: var(--tagline-shadow);
+}
+.roster-summary strong {
+  margin-right: 3px;
+  color: var(--link);
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.62em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.roster-summary > i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  transform: rotate(45deg) translateY(-1px);
+  opacity: .74;
+}
+.roster-hint {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: .92em;
+  letter-spacing: .12em;
+  opacity: .86;
+}
+
+/* ---------- 十二张面孔：图鉴式卡片 ---------- */
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(11px, .88vw, 17px);
+}
+.roster-card {
+  --rc-fade: rgba(9, 14, 22, .94);
+  position: relative;
+  display: block;
+  aspect-ratio: .738;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+  transition: transform .42s cubic-bezier(.2, .7, .25, 1), box-shadow .42s ease, border-color .42s ease;
+}
+html[data-theme="light"] .roster-card { --rc-fade: rgba(244, 239, 230, .95); }
+
+.roster-card__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform .68s cubic-bezier(.2, .7, .25, 1), filter .45s ease;
+}
+.roster-card__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 9, 15, .30) 0%, rgba(5, 9, 15, 0) 23%, rgba(5, 9, 15, .06) 48%, var(--rc-fade) 82%, var(--rc-fade) 100%);
+}
+html[data-theme="light"] .roster-card__shade {
+  background:
+    linear-gradient(180deg, rgba(250, 246, 238, .15) 0%, rgba(250, 246, 238, 0) 23%, rgba(244, 239, 230, .06) 48%, var(--rc-fade) 82%, var(--rc-fade) 100%);
+}
+
+/* 左上竖签 + 右上编号：借参考图「图鉴卡」的版式 */
+.roster-badge {
+  position: absolute;
+  top: clamp(11px, .82vw, 15px);
+  left: clamp(11px, .82vw, 15px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(51px, 4vw, 68px);
+  padding: 8px 5px;
+  color: #f0d8ad;
+  border: 1px solid rgba(227, 192, 132, .44);
+  border-radius: 2px;
+  background: rgba(8, 12, 19, .58);
+  box-shadow: inset 0 0 0 2px rgba(255, 237, 205, .055);
+  font-family: "Noto Serif SC", serif;
+  font-size: clamp(10.5px, .67vw, 12px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: .2em;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .46);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.roster-no {
+  position: absolute;
+  top: clamp(12px, .88vw, 16px);
+  right: clamp(11px, .82vw, 15px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 5px 8px 5px 9px;
+  color: #eed8ae;
+  border: 1px solid rgba(227, 192, 132, .35);
+  border-radius: 2px;
+  background: rgba(8, 12, 19, .54);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: clamp(8.5px, .52vw, 9.8px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .12em;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.roster-no b {
+  color: #ffe9c1;
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.26em;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.roster-info {
+  position: absolute;
+  right: 9px;
+  bottom: clamp(11px, .92vw, 17px);
+  left: 9px;
+  z-index: 3;
+  text-align: center;
+}
+.roster-info::before {
+  content: "";
+  display: block;
+  width: clamp(28px, 2.15vw, 40px);
+  height: 1px;
+  margin: 0 auto clamp(5px, .46vw, 8px);
+  background: linear-gradient(90deg, transparent, var(--card-gold) 28%, var(--card-gold) 72%, transparent);
+  opacity: .7;
+}
+.roster-name {
+  display: block;
+  overflow: hidden;
+  color: var(--member-name);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(18px, 1.28vw, 24.5px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: .075em;
+  text-indent: .075em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: var(--member-shadow);
+  transition: color .3s ease;
+}
+.roster-role {
+  display: block;
+  overflow: hidden;
+  margin-top: clamp(5px, .44vw, 8px);
+  color: var(--member-role);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: clamp(10px, .68vw, 12.5px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: .075em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: var(--member-shadow);
+}
+
+.roster-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--line-strong);
+  box-shadow: 0 19px 35px rgba(0, 0, 0, .34), 0 0 28px var(--card-glow), inset 0 0 0 1px rgba(255, 232, 188, .06);
+}
+html[data-theme="light"] .roster-card:hover {
+  box-shadow: 0 17px 32px rgba(76, 54, 27, .2), 0 0 24px var(--card-glow);
+}
+.roster-card:hover .roster-card__img { transform: scale(1.045); }
+.roster-card:hover .roster-name { color: var(--title-top); }
+html[data-theme="light"] .roster-card:hover .roster-name { color: #6f4f27; }
+.roster-card:focus-visible {
+  outline: 2px solid var(--nav-underline);
+  outline-offset: 4px;
+}
+
+.roster-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: clamp(12px, .95vw, 17px) 0 0;
+  color: var(--muted);
+  font-family: "Noto Serif SC", serif;
+  font-size: clamp(10px, .66vw, 12px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .18em;
+  text-align: center;
+  text-shadow: var(--tagline-shadow);
+}
+.roster-footnote::before,
+.roster-footnote::after {
+  content: "";
+  display: block;
+  width: clamp(24px, 2.3vw, 38px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+  opacity: .55;
+}
+.roster-footnote::after { transform: scaleX(-1); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1400px) {
+  .roster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 17px); }
+  .roster-no { font-size: 9.5px; }
+  .roster-name { font-size: clamp(20px, 1.8vw, 25px); }
+  .roster-role { font-size: clamp(11px, .95vw, 12.5px); }
+}
+@media (max-width: 980px) {
+  .roster-main { padding-top: 8px; }
+  .roster-panel { padding: 20px 18px 22px; }
+  .roster-head { align-items: flex-start; }
+  .roster-summary { justify-content: flex-start; text-align: left; }
+}
+@media (max-width: 760px) {
+  .roster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .roster-panel { padding: 18px 12px 20px; }
+  .roster-badge { top: 8px; left: 8px; min-height: 42px; padding: 5px 3px; font-size: 9px; }
+  .roster-no { top: 8px; right: 8px; padding: 4px 6px; font-size: 8px; }
+  .roster-name { font-size: 17px; letter-spacing: .02em; text-indent: .02em; }
+  .roster-role { font-size: 10px; letter-spacing: 0; }
+  .roster-info { right: 5px; left: 5px; bottom: 9px; }
+  .roster-footnote { font-size: 10px; letter-spacing: .1em; }
+}
+@media (max-width: 560px) {
+  .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .roster-name { font-size: 21px; }
+  .roster-role { font-size: 11px; }
+  .roster-badge { top: 11px; left: 11px; min-height: 54px; font-size: 10.5px; }
+  .roster-no { top: 11px; right: 11px; font-size: 9px; }
+  .roster-summary { font-size: 11px; }
+  .roster-hint { flex-basis: auto; }
+}

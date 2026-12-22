@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" id="theme-color" content="#070b11">
+  <meta name="description" content="闲云社成员档案总览：十二位同门，一册江湖。点击任一成员卡片，查看详细档案与江湖留影。">
+  <title>成员档案 | 闲云社</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/member.css">
+  <link rel="stylesheet" href="assets/css/members.css">
+  <script src="assets/js/auth-gate.js"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('xianyun-theme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body id="top" class="members-page">
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-emblem" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="20" cy="20" r="14.7" fill="none" stroke="currentColor" stroke-width=".5" opacity=".55"/>
+      <path d="M10.3 23.6c1.5-3.3 4.6-4.5 7.4-3.1 1.3-2.9 4.4-4.2 7.2-2.8 2.5 1.2 3.4 3.4 3.2 5.3-2.4.8-5.6.5-8.4-.9-2.1 1.6-5.7 2.3-9.4 1.5Z" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+      <path d="M15 16.5c1.8-1.4 4.1-1.5 5.9-.5M19.4 11.3c2.9-.7 6 .3 7.6 2.7" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M24.5 27.3c1.5.1 2.8-.2 4-.8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".68"/>
+      <circle cx="29.3" cy="18.6" r="1.05" fill="currentColor" opacity=".82"/>
+    </symbol>
+    <symbol id="ornament-corner" viewBox="0 0 44 44">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1.5 27V10.5C1.5 5.5 5.5 1.5 10.5 1.5H27" stroke-width="1.25"/>
+        <path d="M6 25V12.5C6 9 8.5 6 12 6H25" stroke-width=".7" opacity=".64"/>
+        <path d="M9 18h9V9" stroke-width=".95" opacity=".9"/>
+      </g>
+      <path d="M16 16l3.4-3.4L22.8 16l-3.4 3.4Z" fill="currentColor" opacity=".86"/>
+      <circle cx="3.2" cy="3.2" r="1.15" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-members" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="16" cy="11.2" r="4.1"/>
+        <path d="M8.2 26c.7-4.5 3.4-7.1 7.8-7.1s7.1 2.6 7.8 7.1"/>
+        <path d="M7.1 11.4c1.8-.2 3.1.5 3.7 2M24.9 11.4c-1.8-.2-3.1.5-3.7 2"/>
+        <path d="M4.5 22.8c.6-2.7 2.3-4.3 4.8-4.7M27.5 22.8c-.6-2.7-2.3-4.3-4.8-4.7"/>
+      </g>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 32 32">
+      <path d="M21.4 15.4A8.5 8.5 0 0 1 9.9 6.7a8.5 8.5 0 1 0 11.5 8.7Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="16" cy="16" r="4.1"/>
+        <path d="M16 3.8v2.6M16 25.6v2.6M3.8 16h2.6M25.6 16h2.6M7.2 7.2l1.9 1.9M22.9 22.9l1.9 1.9M24.8 7.2l-1.9 1.9M9.1 22.9l-1.9 1.9"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__image"></div>
+    <div class="backdrop__depth"></div>
+    <div class="backdrop__haze backdrop__haze--far"></div>
+    <div class="backdrop__haze backdrop__haze--near"></div>
+    <div class="backdrop__color"></div>
+    <div class="embers">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="backdrop__grain"></div>
+    <div class="backdrop__vignette"></div>
+    <div class="petals" id="petals"></div>
+    <div class="geese" id="geese"></div>
+  </div>
+
+  <div class="page">
+    <header class="site-header">
+      <a class="brand-mini" href="index.html" aria-label="返回闲云社首页">
+        <svg class="brand-mini__mark" aria-hidden="true"><use href="#icon-emblem"></use></svg>
+        <span class="brand-mini__text">
+          <strong>闲云社</strong>
+          <small>燕云十六声 · 百业</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link is-active" href="members.html" aria-current="page">成员档案</a>
+        <a class="nav-link" href="#" data-empty="活动记录">活动记录</a>
+        <a class="nav-link" href="#" data-empty="公告中心">公告中心</a>
+        <a class="nav-link" href="#" data-empty="江湖相册">江湖相册</a>
+        <a class="nav-link" href="#" data-empty="攻略库">攻略库</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="theme-switch" type="button" aria-label="切换墨色与白色风格" title="点击切换 墨色 / 白色">
+          <span class="switch-option switch-option--dark">
+            <svg aria-hidden="true"><use href="#icon-moon"></use></svg>墨
+          </span>
+          <span class="switch-option switch-option--light">
+            <svg aria-hidden="true"><use href="#icon-sun"></use></svg>白
+          </span>
+        </button>
+        <button class="mobile-menu-btn" type="button" aria-label="展开导航（位置预留）" title="导航菜单 · 位置预留">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="roster-main">
+      <div class="roster-shell shell">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="index.html">首页</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span class="breadcrumb__current">成员档案</span>
+        </nav>
+
+        <section class="panel roster-panel" aria-labelledby="roster-title">
+          <svg class="corner corner--tl" aria-hidden="true"><use href="#ornament-corner"></use></svg>
+          <svg class="corner corner--tr" aria-hidden="true"><use href="#ornament-corner"></use></svg>
+          <svg class="corner corner--bl" aria-hidden="true"><use href="#ornament-corner"></use></svg>
+          <svg class="corner corner--br" aria-hidden="true"><use href="#ornament-corner"></use></svg>
+
+          <header class="panel-head roster-head">
+            <div class="panel-heading">
+              <span class="title-icon" aria-hidden="true"><svg><use href="#icon-members"></use></svg></span>
+              <div class="panel-title-wrap">
+                <span class="panel-kicker">Members</span>
+                <h1 class="panel-title" id="roster-title">成员档案</h1>
+              </div>
+            </div>
+            <div class="roster-summary" aria-label="成员档案统计">
+              <span><strong id="roster-count">12</strong>位同门</span>
+              <i aria-hidden="true"></i>
+              <span><strong id="photo-count">31</strong>帧留影</span>
+              <span class="roster-hint">十二张面孔，一册江湖。轻点卡片，翻开同门档案。</span>
+            </div>
+          </header>
+
+          <!-- 卡片由 members.js 根据真实成员资料生成；每位只显示头像、名字与流派 -->
+          <div class="roster-grid" id="roster-grid">
+            <noscript><p>请启用 JavaScript 查看成员图鉴。</p></noscript>
+          </div>
+
+          <p class="roster-footnote">资料来自闲云社成员信息收集 · 按 ID 名称归档</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-note">仅供百业成员交流与查阅</p>
+      <p class="footer-meta"><span>闲云社 · 百业档案</span><i aria-hidden="true"></i><span>非官方玩家站点</span></p>
+    </footer>
+  </div>
+
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/ambient.js"></script>
+  <script src="assets/js/members-data.js"></script>
+  <script src="assets/js/members.js"></script>
+  <script src="assets/js/nav-placeholder.js"></script>
+</body>
+</html>
